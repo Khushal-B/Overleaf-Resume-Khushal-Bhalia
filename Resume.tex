@@ -1,0 +1,338 @@
+%-------------------------
+% Resume in LaTeX
+% Author: Khushal Bhalia
+% Professional version with logo, colors, and detailed comments
+%------------------------
+
+%----------DOCUMENT CLASS----------
+% This sets the document type and paper size
+% a4paper = A4 paper size, 11pt = font size
+\documentclass[a4paper,11pt]{article}
+
+%----------PACKAGES----------
+% These are like importing libraries in programming
+% Each package adds specific functionality to LaTeX
+
+\usepackage[empty]{fullpage}        % Removes headers/footers, uses full page
+\usepackage{titlesec}               % Allows custom section formatting
+\usepackage{marvosym}               % Provides additional symbols
+\usepackage[usenames,dvipsnames]{color} % Enables colors with names
+\usepackage{enumitem}               % Better control over lists
+\usepackage[hidelinks]{hyperref}    % Makes clickable links (hidelinks removes boxes)
+\usepackage{fancyhdr}               % Custom headers and footers
+\usepackage[english]{babel}         % Language settings
+\usepackage{tabularx}               % Better tables
+\usepackage{fontawesome5}           % Icons (phone, email, LinkedIn, etc.)
+\usepackage{multicol}               % Multiple columns
+\usepackage{graphicx}               % For including images (like IITH logo)
+\usepackage{xcolor}                 % Extended color support
+\usepackage[absolute,overlay]{textpos}
+\input{glyphtounicode}              % Makes PDF text searchable
+
+%----------FONT OPTIONS---------- 
+% Choose your font here - uncomment the one you want
+% serif
+% \usepackage{CormorantGaramond}
+\usepackage{charter}               % Professional serif font (current choice)
+% sans-serif
+% \usepackage[sfdefault]{FiraSans}
+% \usepackage[sfdefault]{roboto}
+% \usepackage[sfdefault]{noto-sans}
+% \usepackage[default]{sourcesanspro}
+
+%----------PAGE SETUP----------
+% Configure page layout and margins
+\pagestyle{fancy}                   % Use fancy page style
+\fancyhf{}                         % Clear all headers and footers
+\fancyfoot{}                       % Clear footer
+\renewcommand{\headrulewidth}{0pt} % Remove header line
+\renewcommand{\footrulewidth}{0pt} % Remove footer line
+
+% % Adjust margins to use more of the page
+\usepackage[top=0.35in, bottom=0.2in, left=0.43in, right=0.43in]{geometry}
+% \addtolength{\oddsidemargin}{-0.6in}  % Left margin
+% \addtolength{\evensidemargin}{-0.6in} % Right margin (for two-sided docs)
+% \addtolength{\textwidth}{1.19in}      % Make text area wider
+% \addtolength{\topmargin}{-0.8in}      % Top margin
+% \addtolength{\textheight}{1.4in}      % Make text area taller
+
+\urlstyle{same}                    % URLs use same font as text
+\raggedbottom                      % Don't stretch page vertically
+\raggedright                       % Don't justify text
+\setlength{\tabcolsep}{0in}        % No space between table columns
+
+% Make PDF text searchable and copyable (important for ATS systems)
+\pdfgentounicode=1
+
+%----------SECTION FORMATTING----------
+% This defines how section headers look (Education, Experience, etc.)
+\titleformat{\section}{
+  \vspace{-4pt}                    % Reduce space before section
+  \scshape                         % Small caps
+  \raggedright                     % Left align
+  \large                           % Larger font
+  \bfseries                        % Bold
+}{}{0em}{}[                        % No numbering, no space
+  \color{teal}                     % CHANGE COLOR HERE (teal, blue, NavyBlue, etc.)
+  \titlerule                       % Horizontal line under section
+  \vspace{-5pt}                    % Reduce space after line
+]
+
+%----------CUSTOM COMMANDS----------
+% These are reusable "functions" that format different parts of your resume
+
+% Basic resume item (bullet point)
+\newcommand{\resumeItem}[1]{
+  \item\small{                     % Small font size
+    {#1 \vspace{-2pt}}            % The text with reduced spacing after
+  }
+}
+
+% Main heading for jobs/education (4 parameters)
+% Usage: \resumeSubheading{Company}{Date}{Position}{Location}
+\newcommand{\resumeSubheading}[4]{
+  \vspace{-2pt}\item              % Small space before, start list item
+    \begin{tabular*}{1.0\textwidth}[t]{l@{\extracolsep{\fill}}r}
+      \textbf{#1} & \textbf{\small #2} \\              % Company/School (bold) | Date (bold)
+      \textit{\small#3} & \textit{\small #4} \\        % Position/Degree (italic) | Location (italic)
+    \end{tabular*}\vspace{-3pt}    % End table, reduce space after
+}
+
+% For education with clickable links
+% Usage: \resumeSubheadingWithLink{School Name}{Link}{Date}{Degree}{Location}
+\newcommand{\resumeSubheadingWithLink}[5]{
+  \vspace{-2pt}\item
+    \begin{tabular*}{1.0\textwidth}[t]{l@{\extracolsep{\fill}}r}
+      \textbf{\href{#2}{#1 \small {\faLink}}} & \textbf{\small #3} \\ % School with link icon | Date
+      \textit{\small#4} & \textit{\small #5} \\                      % Degree | Location
+    \end{tabular*}\vspace{-4pt}
+}
+
+% Sub-heading (for multiple positions at same company)
+\newcommand{\resumeSubSubheading}[2]{
+    \item
+    \begin{tabular*}{0.97\textwidth}{l@{\extracolsep{\fill}}r}
+      \textit{\small#1} & \textit{\small #2} \\
+    \end{tabular*}\vspace{-7pt}
+}
+
+% Project heading with date
+% Usage: \resumeProjectHeading{Project Name with Tech Stack}{Date}
+\newcommand{\resumeProjectHeading}[2]{
+    \vspace{-10pt}
+    \item
+    \begin{tabular*}{1.001\textwidth}{l@{\extracolsep{\fill}}r}
+      \small#1 & \textbf{\small #2}\\               % Project name | Date (bold)
+    \end{tabular*}\vspace{-5pt}
+}
+
+% Sub-item (for nested lists)
+\newcommand{\resumeSubItem}[1]{\resumeItem{#1}\vspace{-5pt}}
+
+% Bullet point styles
+\renewcommand\labelitemi{$\vcenter{\hbox{\tiny$\bullet$}}$}    % Primary bullet
+\renewcommand\labelitemii{$\vcenter{\hbox{\tiny$\bullet$}}$}   % Secondary bullet
+
+% List environments - these control spacing and indentation
+\newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=0.0in, label={}]}
+\newcommand{\resumeSubHeadingListEnd}{\end{itemize}}
+\newcommand{\resumeItemListStart}{\begin{itemize}}
+\newcommand{\resumeItemListEnd}{\end{itemize}\vspace{-6pt}}
+
+%-------------------------------------------
+%%%%%%%%%%%%%%%  RESUME STARTS HERE  %%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\begin{document}
+
+%----------HEADER WITH LOGO----------
+% This creates the top section with your name, logo, and contact info
+\noindent
+% Name centered across full width
+\vspace{0.5em}\makebox[\textwidth][c]{\Huge\textsc{Khushal Bhalia}}
+
+% Logo positioned absolutely in top right
+\begin{textblock*}{1.2cm}(\textwidth,0.4cm)
+    \includegraphics[width=1.2cm]{IITH.png}
+\end{textblock*}
+
+\vspace{0.4em}
+
+% Contact information
+\begin{tabularx}{\textwidth}{X}
+    \centering
+    \faPhone~+91-8657422399\quad
+    \href{mailto:khushalbhalia7@gmail.com}{\faEnvelope~\underline{khushalbhalia7@gmail.com}}\quad
+    \href{https://www.linkedin.com/in/khush0704/}{\faLinkedin~\underline{linkedin.com/in/khush0704}} \\
+\end{tabularx}
+
+% \begin{tabularx}{\textwidth}{Xr}
+%     % Left side: Name and contact info
+%     \centering\Huge\textsc{Khushal Bhalia} & 
+%     % Right side: IITH logo (CHANGE IMAGE FILENAME HERE if needed)
+%     \raisebox{-0.5\height}{\includegraphics[width=1.2cm]{IITH.png}} \\[-0.7em]
+    
+%     % Contact information with icons
+%     \centering
+%     \faPhone~+91-8657422399\quad                                    % Phone icon and number
+%     \href{mailto:khushalbhalia7@gmail.com}{\faEnvelope~\underline{khushalbhalia7@gmail.com}}\quad  % Email icon and link
+%     \href{https://www.linkedin.com/in/khush0704/}{\faLinkedin~\underline{linkedin.com/in/khush0704}} &  % LinkedIn icon and link
+%     % \href{https://github.com/yourusername} {\faGithub~\underline{github.com/Khushal-B}} &
+% \end{tabularx}
+
+%  %---------Career Goal------------
+%  \section{\textcolor{teal}{Career Goal}}
+% \small Ambitious Computer Science graduate with \textbf{strong programming skills}, eager to collaborate with dynamic teams. Always committed to \textbf{continuous learning}, growth and using technical proficiency to make a \textbf{meaningful impact} on society by joining \textbf{leading institutions}.
+% \vspace{6pt}
+
+%----------EDUCATION SECTION----------
+% List your educational background, most recent first
+\vspace{-1.2em}
+\section{\textcolor{teal}{Education}}  % Section title with teal color
+  \resumeSubHeadingListStart
+    % IIT Hyderabad (current)
+    \resumeSubheading
+      {Indian Institute of Technology, Hyderabad}{July 2025 -- Present}
+      {M.Tech in Computer Science and Engineering}{Sangareddy, Hyderabad}
+    
+    % Undergraduate college with link
+    \resumeSubheadingWithLink
+      {Ramrao Adik Institute of Technology}
+      {https://drive.google.com/file/d/1zmMR7CpcYICelh2RQ2nEKOq9oK6FTlcM/view?usp=sharing}  % CHANGE LINK HERE
+      {July 2021 -- June 2025}
+      {B.Tech in Computer Engineering, CGPA: \textbf{9.7/10}}
+      {Nerul, Navi Mumbai}
+
+      % 	\resumeSubheading
+% 	{\href{https://drive.google.com/file/d/14OOd6Ts-Qy0GEVZAs448KyjnrguITgTX/view?usp=sharing}{Rahul International School \small {\faLink}}}{May 2018 -- July 2020}
+% 	{12th CBSE, Percentage: \textbf{93.6\%}}{Nalasopara, Mumbai}
+	
+%     \resumeSubheading
+% 	{\href{https://drive.google.com/file/d/14OOd6Ts-Qy0GEVZAs448KyjnrguITgTX/view?usp=sharing}{Gundecha Education Academy \small {\faLink}}}{May 2006 -- April 2018}
+% 	{10th ICSE, Percentage: \textbf{96.8\%}}{Kandivali, Mumbai}
+% \vspace{-7pt}
+  \resumeSubHeadingListEnd
+\vspace{-15pt}
+%----------EXPERIENCE SECTION----------
+% List your work experience, most recent first
+\section{\textcolor{teal}{Experience}}
+  \resumeSubHeadingListStart
+    
+    % Nomura internship
+    \resumeSubheading
+      {Nomura Finance Ltd.}{January 2025 -- July 2025}
+      {Global Markets Tech}{Powai, Mumbai}
+      \resumeItemListStart
+        % Each \resumeItem creates a bullet point - ADD/EDIT YOUR POINTS HERE
+        \resumeItem{Worked proactively on building a tech tool for the \textbf{Fixed Income Structuring} group to \textbf{facilitate live trades}.}
+        \resumeItem{Initiated a separate project in the \textbf{eFXO} division to improve \textbf{Hit \& Quote Ratios} in \textbf{online FX trading} group.}
+        \resumeItem{\textbf{Collaborated with cross-functional teams} of 6 engineers and the finance department to understand the financial aspects of FX trading and \textbf{translate business needs into a data-driven tool} that improved decision-making. }
+        \resumeItem{Identified key factors causing low Hit \& Quote Ratios by using \textbf{ML algorithms} \textbf{(DBScan) to cluster similar trades}.}
+        \resumeItem{Performed Static Data Analysis on a \textbf{time-series database} (\textbf{KDB}) to extract actionable insights and parsed \textbf{custom FIX (Financial Information Exchange) Protocol} to \textbf{retrieve hidden trade metadata} to devise strategic actions.}
+        \resumeItem{Achieved Quote Ratio increase from \textbf{55\% to 78\%} and \textbf{Hit ratio from 2\% to 2.8\%} , driving \textbf{revenue growth}.}
+        \resumeItem{Developed \textbf{Power BI dashboard} to display \textbf{trade failure reasons}, \textbf{recommended actions}, and \textbf{time-series data}.}
+      \resumeItemListEnd
+
+    % Tutoring job
+    \vspace{0.5pt}
+    \resumeSubheading
+      {Yuva Tutors}{June 2023 -- November 2023}
+      {Computer Science Tutor}{Nerul, Navi Mumbai}
+      \resumeItemListStart
+        \resumeItem{Worked as a \textbf{personal tutor}, teaching programming languages like \textbf{Java, and C} to 30+ higher secondary students.}
+        \resumeItem{Simplified complex topics like \textbf{OOPs, DBMS, and Operating Systems}, enabling students to \textbf{achieve top grades}.}
+        \resumeItem {Demonstrated \textbf{adaptability and accountability} while tutoring, \textbf{consistently meeting tight schedules} alongside my regular coursework, and customizing lessons to suit individual student needs and maximize learning outcomes.}
+        \resumeItem {\textbf{Fostered student interest} in foundations of CS, enhancing problem-solving skills through \textbf{hands-on learning}.}
+      \resumeItemListEnd
+
+  \resumeSubHeadingListEnd
+
+%----------PROJECTS SECTION----------
+% Showcase your key projects
+\section{\textcolor{teal}{Projects}}
+\vspace{6pt}
+  \resumeSubHeadingListStart
+    
+    % Project 1: ClassQR
+    \resumeProjectHeading
+      {\textbf{\href{https://github.com/Khushal-B/Attendance-System}{ClassQR – QR+ AI based attendance system \small {\faLink}}} $|$ \emph{Node.js, Express, PostgreSQL, Langchain, Power BI}}{April 2025}
+      \resumeItemListStart
+        \resumeItem{Engineered a real time QR code based system to instantly mark attendance by scanning the QR codes with \textbf{96\% accuracy} in tracking, by using \textbf{ IP filtering} and \textbf{geo-location monitoring} to prevent proxy attendance.}
+        \resumeItem{Integrated an \textbf{AI-driven chatbot} to \textbf{analyze and retrieve} metrics in natural language without complex SQL queries.}
+        \resumeItem{\textbf{Developed Power BI dashboards} to visualize attendance patterns, that help to \textbf{derive actionable insights}.}
+      \resumeItemListEnd
+    % Project 2: Sale Buddy
+    \resumeProjectHeading
+      {\textbf{\href{https://github.com/Khushal-B/Multilingual-Chatbot}{Sale Buddy – Real time multilingual chatbot \small {\faLink}}} $|$ \emph{Node.js, Express, Gemini AI, Bhashini API, Firebase}}{October 2024}
+      \resumeItemListStart
+        \resumeItem{A multilingual chatbot type \textbf{chrome extension} to provide customer support on any of the e-commerce platforms.}
+        \resumeItem{It \textbf{improves instant customer support efficiency by 90\%} using \textbf{In-Context Learning} model on top of Gemini AI.}
+        \resumeItem{It uses the \textbf{Bhashini API} (developed by Gov. of India) to enable translation between \textbf{22 native Indian languages}.}
+      \resumeItemListEnd
+    % Project 3: Leaf Lens
+    \resumeProjectHeading
+      {\textbf{\href{https://github.com/Khushal-B/CNN-Plant-Disease-Detection}{Leaf Lens – CNN based plant disease detection \small {\faLink}}} $|$ \emph{TensorFlow, Keras, Python, NumPy, Pandas, Flask}}{January 2024}
+      \resumeItemListStart
+        \resumeItem{A web application which uses \textbf{Convolutional neural networks} to identify diseases of \textbf{40 different classes} of plants.}
+        \resumeItem{Achieved high training \textbf{accuracy of 99.2\%} by focusing on data quality through extensive \textbf{preprocessing} of dataset.}
+        \resumeItem{Integrated a Flask-based server for real-time image upload and prediction, which could be connected to \textbf{IOT devices}.}
+      \resumeItemListEnd
+      
+  \resumeSubHeadingListEnd
+
+%----------TECHNICAL SKILLS SECTION----------
+% Two-column layout for skills
+\vspace{-20pt}
+\section{\textcolor{teal}{Technical Skills}}
+\begin{minipage}[t]{0.48\textwidth}  % Left column (48% width)
+  \begin{itemize}[leftmargin=0.15in, label={}]
+    \small{\item{
+      % EDIT YOUR SKILLS HERE
+      \textbf{\normalsize{Languages:}}{ Java, Python, C, HTML, CSS, JavaScript} \\
+      \textbf{\normalsize{Cloud \& DevOps:}}{ Git, Github, AWS and GCP basics} \\
+    \textbf{\normalsize{Technologies:}}{ SQL, NoSQL, Langchain, CUDA} \\
+      \textbf{\normalsize{Databases:}}{ PostgreSQL, Firebase, MongoDB, KDB}
+    }}
+  \end{itemize}
+\end{minipage}
+\hfill  % This pushes content to opposite sides
+\begin{minipage}[t]{0.48\textwidth}  % Right column (48% width)
+  \begin{itemize}[leftmargin=0.12in, label={}]
+    \small{\item{
+      % EDIT YOUR SKILLS HERE
+      \textbf{\normalsize{Libraries:}}{ Node.js, Express, Pandas, Numpy, Matplotlib} \\
+           \textbf{\normalsize{ML Frameworks:}}{ OpenCV, Scikit Learn, Tensorflow} \\
+      \textbf{\normalsize{Softwares:}}{ Figma, Microsoft Power BI, Excel} \\
+      \textbf{\normalsize{AI tools:}}{ Cursor, Windsurf, Claude Code, MCP server} \\
+    }}
+  \end{itemize}
+\end{minipage}
+
+%----------ACHIEVEMENTS SECTION----------
+\vspace{-15pt}
+\section{\textcolor{teal}{Achievements}}
+  \resumeSubHeadingListStart
+    \resumeItemListStart
+      % ADD/EDIT YOUR ACHIEVEMENTS HERE
+      \resumeItem{Qualified till the final stage of \textbf{Code for Good} Hackathon conducted by \textbf{JPMorgan Chase.} Selected among the top 10 teams among 50K applicants. Contributed to \textbf{Open Source} by helping \textbf{Eklavya NGO} to promote higher education.}
+      \resumeItem{Published a \textbf{Conference paper} titled, "\textbf{Savory Bites: A Customized Recipe Recommendation System}" at the \textbf{15th International Conference} on Science \& Engineering – 2025, held at Prince Dr. K. Vasudevan College, Chennai}
+      % \resumeItem{\textbf{1st Ranker} in Semester 2 of undergrad scoring an overall of 10 pointer and scoring 9+ pointer in all the semesters.}
+      \resumeItem{Qualified \textbf{GATE CSE} twice during undergrad, and scored \textbf{99 percentile} in \textbf{GATE 2025} conducted by \textbf{IIT Roorkee}.}
+      \resumeItem{Led a team to secure \textbf{top-3 position} at \textbf{Motive’s GenAI Hackathon} by building a hybrid \textbf{structured–semantic video search system}, applying strong \textbf{analytical, problem-solving and leadership skills} to boost query accuracy.}
+    \resumeItemListEnd
+  \resumeSubHeadingListEnd
+
+%----------EXTRACURRICULAR SECTION----------
+% \section{\textcolor{teal}{Extracurricular}}
+%   \resumeSubHeadingListStart
+%     \resumeItemListStart
+%       % ADD/EDIT YOUR ACTIVITIES HERE
+%       \resumeItem{Proficient understanding in \textbf{AI technologies} such as ChatGPT, Generative AI, Stable Diffusion, Lamma 3, Midjourney and others.}
+%       \resumeItem{Competent in \textbf{management} and \textbf{organizational} skills, consistently assuming leadership roles during various hackathons.}
+%       \resumeItem{Enthusiastic \textbf{chess player} with a FIDE rating of 1600, an avid \textbf{manga reader} who is always looking for new and engaging stories.}
+%       \resumeItem{A regular \textbf{Vipassana meditation} practitioner and have performed volunteering works teaming up with the Vipassana foundation.}
+%       \resumeItem{High proficiency in \textbf{Hindi} and \textbf{English}, which encompasses reading, writing, and speaking abilities in these languages.}
+%     \resumeItemListEnd
+%   \resumeSubHeadingListEnd
+
+%----------END OF RESUME----------
+\end{document}
